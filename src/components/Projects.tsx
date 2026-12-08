@@ -6,7 +6,39 @@ import { useRouter } from "next/navigation";
 const projects = [
   {
     number: "01",
+    title: "TaskFlow",
+    subtitle: "Distributed Asynchronous Job Processing System",
+    featured: true,
+    description:
+      "A fault-tolerant job processing system built with FastAPI, PostgreSQL, and RabbitMQ. It uses the transactional outbox pattern, distributed workers, atomic job claiming, idempotent handling, automatic retries, and crash recovery. Benchmarked with 1, 2, and 4 workers.",
+    tags: [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "RabbitMQ",
+      "Docker",
+      "Pytest",
+      "HTTPX",
+      "Mailpit",
+    ],
+    metrics: [
+      { value: "9,000", label: "jobs load-tested · 0 failures" },
+      { value: "133.47", label: "peak median jobs / sec" },
+      { value: "22.6 sec", label: "automatic crash recovery" },
+      { value: "43 / 43", label: "automated tests passed" },
+    ],
+    href: "https://github.com/ganesh-byte-me/taskflow",
+    status: "Source code",
+    linkText: "View on GitHub",
+    linkLabel: "View the TaskFlow GitHub repository",
+    accent: "from-cyan-500/25 via-blue-500/10 to-transparent",
+    glow: "bg-cyan-500/20",
+  },
+  {
+    number: "02",
     title: "GKLink URL Shortener",
+    subtitle: "",
+    featured: false,
     description:
       "A full-stack URL shortening platform with a Next.js frontend and a backend API for creating and resolving short links. Redis caching, persistent database storage, and rate limiting keep redirects fast, reliable, and protected from abuse.",
     tags: [
@@ -16,17 +48,27 @@ const projects = [
       "Database",
       "Rate Limiting",
     ],
+    metrics: [],
     href: "https://gklink.ganesh-krishna.com",
+    status: "Live",
+    linkText: "View live project",
+    linkLabel: "Open GKLink URL Shortener",
     accent: "from-violet-500/25 via-indigo-500/10 to-transparent",
     glow: "bg-violet-500/20",
   },
   {
-    number: "02",
+    number: "03",
     title: "Splash Express",
+    subtitle: "",
+    featured: false,
     description:
       "A customer-facing web application for Splash Distributors, providing a streamlined account experience through a clean, practical, and responsive interface.",
     tags: ["Web Application", "Responsive UI", "Customer Portal"],
+    metrics: [],
     href: "https://express.splashdistributors.com/my-account?tab=login",
+    status: "Live",
+    linkText: "View live project",
+    linkLabel: "Open Splash Express",
     accent: "from-cyan-500/25 via-blue-500/10 to-transparent",
     glow: "bg-cyan-500/20",
   },
@@ -114,7 +156,7 @@ export default function Projects() {
           {projects.map((project) => (
             <article
               key={project.title}
-              className="group relative flex min-h-[410px] flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.035] p-7 transition duration-500 hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.055] sm:p-9"
+              className={`group relative flex min-h-[410px] flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.035] p-7 transition duration-500 hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.055] sm:p-9 ${project.featured ? "md:col-span-2 md:min-h-[460px]" : ""}`}
             >
               <div
                 className={`absolute inset-0 bg-gradient-to-br ${project.accent} opacity-60 transition-opacity duration-500 group-hover:opacity-100`}
@@ -128,39 +170,66 @@ export default function Projects() {
                   PROJECT / {project.number}
                 </span>
                 <span className="rounded-full border border-white/10 bg-black/20 px-3 py-1 text-[11px] text-zinc-400">
-                  Live
+                  {project.status}
                 </span>
               </div>
 
-              <div className="relative mt-auto pt-20">
-                <h2 className="text-3xl font-medium tracking-tight sm:text-4xl">
-                  {project.title}
-                </h2>
-                <p className="mt-4 max-w-lg text-sm leading-6 text-zinc-400 sm:text-base sm:leading-7">
-                  {project.description}
-                </p>
+              <div
+                className={`relative mt-auto pt-20 ${project.featured ? "lg:grid lg:grid-cols-[minmax(0,1.3fr)_minmax(16rem,0.7fr)] lg:items-end lg:gap-10" : ""}`}
+              >
+                <div>
+                  <h2 className="text-3xl font-medium tracking-tight sm:text-4xl">
+                    {project.title}
+                  </h2>
+                  {project.subtitle && (
+                    <p className="mt-2 text-xs font-medium uppercase tracking-[0.16em] text-cyan-200 sm:text-sm">
+                      {project.subtitle}
+                    </p>
+                  )}
+                  <p className="mt-4 max-w-2xl text-sm leading-6 text-zinc-400 sm:text-base sm:leading-7">
+                    {project.description}
+                  </p>
 
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full border border-white/10 bg-black/15 px-3 py-1.5 text-xs text-zinc-300"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full border border-white/10 bg-black/15 px-3 py-1.5 text-xs text-zinc-300"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <Link
+                    href={project.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group/link mt-8 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-black transition hover:bg-violet-200 focus:outline-none focus:ring-2 focus:ring-violet-400 focus:ring-offset-2 focus:ring-offset-[#07080b]"
+                    aria-label={project.linkLabel}
+                  >
+                    {project.linkText}
+                    <ArrowIcon />
+                  </Link>
                 </div>
 
-                <Link
-                  href={project.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group/link mt-8 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-black transition hover:bg-violet-200 focus:outline-none focus:ring-2 focus:ring-violet-400 focus:ring-offset-2 focus:ring-offset-[#07080b]"
-                  aria-label={`Open ${project.title} application`}
-                >
-                  View live project
-                  <ArrowIcon />
-                </Link>
+                {project.metrics.length > 0 && (
+                  <dl className="mt-8 grid grid-cols-2 gap-3 lg:mt-0">
+                    {project.metrics.map((metric) => (
+                      <div
+                        key={metric.label}
+                        className="rounded-2xl border border-white/10 bg-black/15 p-4"
+                      >
+                        <dt className="text-xs leading-5 text-zinc-400">
+                          {metric.label}
+                        </dt>
+                        <dd className="mt-2 text-xl font-medium tracking-tight text-white sm:text-2xl">
+                          {metric.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
               </div>
             </article>
           ))}
