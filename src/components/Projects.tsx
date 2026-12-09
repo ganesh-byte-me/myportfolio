@@ -28,6 +28,7 @@ const projects = [
       { value: "43 / 43", label: "automated tests passed" },
     ],
     href: "https://github.com/ganesh-byte-me/taskflow",
+    liveDemo: null,
     status: "Source code",
     linkText: "View on GitHub",
     linkLabel: "View the TaskFlow GitHub repository",
@@ -50,6 +51,7 @@ const projects = [
     ],
     metrics: [],
     href: "https://gklink.ganesh-krishna.com",
+    liveDemo: null,
     status: "Live",
     linkText: "View live project",
     linkLabel: "Open GKLink URL Shortener",
@@ -66,11 +68,40 @@ const projects = [
     tags: ["Web Application", "Responsive UI", "Customer Portal"],
     metrics: [],
     href: "https://express.splashdistributors.com/my-account?tab=login",
+    liveDemo: null,
     status: "Live",
     linkText: "View live project",
     linkLabel: "Open Splash Express",
     accent: "from-cyan-500/25 via-blue-500/10 to-transparent",
     glow: "bg-cyan-500/20",
+  },
+  {
+    number: "04",
+    title: "ReviseLoop",
+    subtitle: "",
+    featured: false,
+    description:
+      "A spaced repetition and revision management web app with a Kanban board and 1-4-7-11 reminders. Google sign-in is not enabled yet.",
+    tags: [
+      "React",
+      "TypeScript",
+      "AWS Cognito",
+      "Lambda",
+      "API Gateway",
+      "DynamoDB",
+    ],
+    metrics: [],
+    href: "https://github.com/ganesh-byte-me/ReviseLoop",
+    liveDemo: {
+      href: "https://revise-loop.vercel.app/",
+      linkText: "View live demo",
+      linkLabel: "Open the ReviseLoop live demo",
+    },
+    status: "Live",
+    linkText: "View on GitHub",
+    linkLabel: "View the ReviseLoop GitHub repository",
+    accent: "from-violet-500/25 via-indigo-500/10 to-transparent",
+    glow: "bg-violet-500/20",
   },
 ];
 
@@ -210,7 +241,19 @@ export default function Projects() {
                   >
                     {project.linkText}
                     <ArrowIcon />
-                  </Link>
+                  </Link>{" "}
+                  {project.liveDemo && (
+                    <Link
+                      href={project.liveDemo.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group/link mt-8 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-black transition hover:bg-violet-200 focus:outline-none focus:ring-2 focus:ring-violet-400 focus:ring-offset-2 focus:ring-offset-[#07080b]"
+                      aria-label={project.liveDemo.linkLabel}
+                    >
+                      {project.liveDemo.linkText}
+                      <ArrowIcon />
+                    </Link>
+                  )}
                 </div>
 
                 {project.metrics.length > 0 && (
